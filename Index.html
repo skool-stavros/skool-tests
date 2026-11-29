@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SKooL Tests</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="skool-icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="skool-icon-180.png">
+<meta name="apple-mobile-web-app-title" content="SKooL">
+<meta name="theme-color" content="#1d4ed8">
+<style>
+  body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#fff;font:600 18px system-ui,sans-serif;color:#334}
+  img{width:140px;height:140px} a{color:#1d4ed8}
+</style>
+</head>
+<body>
+<img src="skool-icon-512.png" alt="SKooL">
+<p id="msg">Άνοιγμα του SKooL…</p>
+<p><a id="go" href="#">Πατήστε εδώ αν δεν ανοίξει</a></p>
+<script>
+  /* ⬇ Write your web app's /exec link here (Manage deployments → Web app → URL) */
+  var APP = 'https://script.google.com/macros/s/PASTE-YOUR-ID-HERE/exec';
+  var url = APP + location.search;          // keeps ?test=1725 if the link had one
+  document.getElementById('go').href = url;
+  if (APP.indexOf('PASTE-YOUR-ID') < 0) location.replace(url);
+  else document.getElementById('msg').textContent = 'Γράψτε πρώτα το /exec link στο index.html.';
+</script>
+</body>
+</html>
