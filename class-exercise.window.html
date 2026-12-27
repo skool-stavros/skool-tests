@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>SKooL Class exercise – small window</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#eef5ff;color:#14213d;font:600 19px/1.45 "Segoe UI",system-ui,sans-serif}main{max-width:560px;padding:24px;text-align:center}h1{font-size:27px;margin:0 0 8px}button{font:800 21px "Segoe UI",system-ui,sans-serif;padding:18px 28px;border:0;border-radius:14px;background:#14803a;color:#fff;cursor:pointer}button:focus-visible{outline:4px solid #f0a000}.n{background:#fff1c7;border-radius:10px;padding:8px 14px;font-size:16px}#m{min-height:3em;margin-top:18px}</style></head>
+<body><main><h1>Class exercise</h1><!--NOTE--><p>The small window stays on top of your other programs.</p><button id="b">📌 Open the small window</button><p id="m" role="status"></p></main>
+<script>
+/* Helper page: a browser only lets a normal page (not the menu inside Google's frame) open a window that stays on top. */
+var DEMO=null,P={},w=null,m=document.getElementById('m'),b=document.getElementById('b');
+location.hash.slice(1).split('&').forEach(function(x){var i=x.indexOf('=');if(i>0)try{P[x.slice(0,i)]=decodeURIComponent(x.slice(i+1))}catch(e){}});
+history.replaceState(null,'',location.pathname);                     // the login does not stay in the address
+var ok=/^https:\/\/script\.google\.com\/[\w\/.\-]+$/,U=ok.test(P.u||'')?P.u:'';
+try{if(U)localStorage.setItem('skool-cx-url',U);else U=localStorage.getItem('skool-cx-url')||''}catch(e){}
+if(!ok.test(U))U='';
+if(!DEMO&&!U){b.hidden=true;m.textContent='Open this page from the menu: Teacher area → Class exercise → Small window.'}
+function fill(d){var f=d.createElement('iframe');f.title='Class exercise';f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0';d.body.style.margin='0';d.title='Class exercise';
+ if(DEMO)f.srcdoc=DEMO;else f.src=U+'#mini'+(P.k?'&k='+encodeURIComponent(P.k)+'&g='+encodeURIComponent(P.g||''):'');d.body.appendChild(f)}
+b.onclick=function(){if(w&&!w.closed){w.focus();return}
+ if(!('documentPictureInPicture' in window)){m.textContent='This browser cannot keep a window on top. Open this page in Chrome or Edge on the computer.';return}
+ documentPictureInPicture.requestWindow({width:400,height:600}).then(function(x){w=x;fill(x.document);m.textContent='It is open. Leave this tab open and go to your book. You can drag the window and change its size.';b.textContent='The small window is open';b.disabled=true;
+  x.addEventListener('pagehide',function(){w=null;b.disabled=false;b.textContent='📌 Open the small window';m.textContent='The small window was closed. Exercises that were running are still saved.'})})
+ .catch(function(e){m.textContent='The window did not open ('+e.message+'). Click the button again.'})};
+</script></body></html>
