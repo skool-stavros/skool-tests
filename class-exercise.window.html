@@ -12,11 +12,25 @@ var ok=/^https:\/\/script\.google\.com\/[\w\/.\-]+$/,U=ok.test(P.u||'')?P.u:'';
 try{if(U)localStorage.setItem('skool-cx-url',U);else U=localStorage.getItem('skool-cx-url')||''}catch(e){}
 if(!ok.test(U))U='';
 if(!DEMO&&!U){b.hidden=true;m.textContent='Open this page from the menu: Teacher area → Class exercise → Small window.'}
-function fill(d){var f=d.createElement('iframe');f.title='Class exercise';f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0';d.body.style.margin='0';d.title='Class exercise';
- if(DEMO)f.srcdoc=DEMO;else f.src=U+'#mini'+(P.k?'&k='+encodeURIComponent(P.k)+'&g='+encodeURIComponent(P.g||''):'');d.body.appendChild(f)}
+/* The floating window: a green strip on top with ▁ Minimize, the class exercise below it.
+   Minimized, it shrinks to a small strip you can leave in a corner all day; the exercise keeps running inside it. */
+function fill(d){var W=d.defaultView,small=false,big={w:400,h:600};d.title='Class exercise';
+ d.body.style.cssText='margin:0;background:#14803a;font:700 15px "Segoe UI",system-ui,sans-serif';
+ var bar=d.createElement('div');bar.style.cssText='position:fixed;top:0;left:0;right:0;height:36px;display:flex;align-items:center;gap:8px;padding:0 6px 0 12px;background:#14803a;color:#fff;box-sizing:border-box;cursor:default;user-select:none';
+ var t=d.createElement('span');t.textContent='✏️ Class exercise';t.style.cssText='flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis';
+ var mb=d.createElement('button');mb.type='button';mb.style.cssText='font:800 15px "Segoe UI",system-ui,sans-serif;border:0;border-radius:8px;padding:5px 12px;background:#fff;color:#14803a;cursor:pointer;white-space:nowrap';
+ bar.appendChild(t);bar.appendChild(mb);d.body.appendChild(bar);
+ var f=d.createElement('iframe');f.title='Class exercise';f.style.cssText='position:fixed;top:36px;left:0;width:100%;height:calc(100% - 36px);border:0;background:#fff';
+ if(DEMO)f.srcdoc=DEMO;else f.src=U+'#mini'+(P.k?'&k='+encodeURIComponent(P.k)+'&g='+encodeURIComponent(P.g||''):'');d.body.appendChild(f);
+ function label(){mb.textContent=small?'▢ Open':'▁ Minimize';mb.title=small?'Show the class exercise again':'Make the window small. The exercise keeps running.'}
+ function toggle(){var chrome=Math.max(0,W.outerHeight-W.innerHeight);
+  if(!small){big={w:W.outerWidth,h:W.outerHeight};small=true;f.style.visibility='hidden';try{W.resizeTo(240,36+chrome)}catch(e){}}
+  else{small=false;f.style.visibility='visible';try{W.resizeTo(Math.max(big.w,320),Math.max(big.h,420))}catch(e){}}
+  label()}
+ mb.onclick=toggle;t.onclick=function(){if(small)toggle()};label()}
 b.onclick=function(){if(w&&!w.closed){w.focus();return}
  if(!('documentPictureInPicture' in window)){m.textContent='This browser cannot keep a window on top. Open this page in Chrome or Edge on the computer.';return}
- documentPictureInPicture.requestWindow({width:400,height:600}).then(function(x){w=x;fill(x.document);m.textContent='It is open. Leave this tab open and go to your book. You can drag the window and change its size.';b.textContent='The small window is open';b.disabled=true;
+ documentPictureInPicture.requestWindow({width:400,height:600}).then(function(x){w=x;fill(x.document);m.textContent='It is open. Leave this tab open and go to your book. Drag the window where you like; press ▁ Minimize when you don\'t need it.';b.textContent='The small window is open';b.disabled=true;
   x.addEventListener('pagehide',function(){w=null;b.disabled=false;b.textContent='📌 Open the small window';m.textContent='The small window was closed. Exercises that were running are still saved.'})})
  .catch(function(e){m.textContent='The window did not open ('+e.message+'). Click the button again.'})};
 </script></body></html>
